@@ -26,19 +26,24 @@ async def embed_texts_async(
     client=None,
 ) -> np.ndarray:
     """Embed *texts* via the OpenAI API with concurrent batches."""
-    if client is None:
+    owns_client = client is None
+    if owns_client:
         from openai import AsyncOpenAI
         client = AsyncOpenAI()
 
-    batches = [texts[i: i + batch_size] for i in range(0, len(texts), batch_size)]
-    sem = asyncio.Semaphore(max_concurrent)
+    try:
+        batches = [texts[i: i + batch_size] for i in range(0, len(texts), batch_size)]
+        sem = asyncio.Semaphore(max_concurrent)
 
-    with tqdm(total=len(texts), unit="text", desc=desc) as pbar:
-        tasks = [_embed_batch(sem, batch, model, client, pbar) for batch in batches]
-        results = await asyncio.gather(*tasks)
+        with tqdm(total=len(texts), unit="text", desc=desc) as pbar:
+            tasks = [_embed_batch(sem, batch, model, client, pbar) for batch in batches]
+            results = await asyncio.gather(*tasks)
 
-    flat = [emb for batch_embs in results for emb in batch_embs]
-    return np.array(flat, dtype=np.float32)
+        flat = [emb for batch_embs in results for emb in batch_embs]
+        return np.array(flat, dtype=np.float32)
+    finally:
+        if owns_client:
+            await client.close()
 
 
 def embed_texts(
