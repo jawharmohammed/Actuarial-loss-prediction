@@ -1,7 +1,5 @@
 """Pipeline: LightGBM with Optuna HPO, final retrain, submission.
 
-Mirrors `notebooks/04_lightgbm_optuna.ipynb`.
-
 Run:  python -m actuarial_loss_estimation.pipelines.train_lightgbm
       python -m actuarial_loss_estimation.pipelines.train_lightgbm --use-embeddings
       python -m actuarial_loss_estimation.pipelines.train_lightgbm --n-trials 5    # quick smoke test

@@ -1,6 +1,5 @@
-# Dataset-level configuration.
 target: UltimateIncurredClaimCost
-initial_cost_col: InitialIncurredCalimsCost  # note: misspelt in source data
+initial_cost_col: InitialIncurredCalimsCost
 id_col: ClaimNumber
 
 raw:
@@ -14,4 +13,4 @@ split:
 
 target_transform:
   log1p: true
-  cap: 1000000  # clip extreme claims (only applied to y_train)
+  cap: 1000000

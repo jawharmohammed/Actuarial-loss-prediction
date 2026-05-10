@@ -1,5 +1,3 @@
-"""Top-level entry point — pointer to the per-pipeline scripts."""
-
 PIPELINES = [
     "python -m actuarial_loss_estimation.pipelines.build_features",
     "python -m actuarial_loss_estimation.pipelines.train_baseline",

@@ -1,4 +1,3 @@
-"""ColumnTransformer for the tabular pipeline."""
 from __future__ import annotations
 
 import numpy as np

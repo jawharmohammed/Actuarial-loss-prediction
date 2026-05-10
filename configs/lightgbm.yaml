@@ -1,4 +1,4 @@
-# LightGBM + Optuna configuration (matches notebooks/04_lightgbm_optuna.ipynb).
+# LightGBM + Optuna configuration
 seed: 42
 
 embeddings:

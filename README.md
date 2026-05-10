@@ -6,12 +6,12 @@ Code and notebooks for a Kaggle competition predicting incurred claim costs.
 
 ```
 ACTUARIAL-LOSS-ESTIMATION/
-├── src/actuarial_loss_estimation/      # production package
+├── src/actuarial_loss_estimation/      
 │   ├── paths.py / config.py / utils.py
 │   ├── data/                           # IO + train/val split
 │   ├── features/                       # date/keyword/tfidf/embeddings/preprocessor + build orchestrator
 │   ├── models/                         # baselines, lightgbm, optuna tuning, evaluate
-│   └── pipelines/                      # python -m … entry points
+│   └── pipelines/                      
 ├── configs/                            # YAML configs (data, features, baseline, lightgbm)
 ├── notebooks/                          # exploratory notebooks
 ├── data/{raw,processed,submissions}/
@@ -48,11 +48,9 @@ python -m actuarial_loss_estimation.pipelines.train_lightgbm --use-embeddings
 python -m actuarial_loss_estimation.pipelines.train_lightgbm --n-trials 5      # quick smoke
 ```
 
-OpenAI embeddings require `OPENAI_API_KEY` in the environment.
+OpenAI embeddings require `OPENAI_API_KEY` in the `.env` file.
 
 ## Configs
-
-Edit `configs/*.yaml` to tweak behaviour without touching code:
 
 - `data.yaml`     — target / id / split / target cap.
 - `features.yaml` — clip thresholds, TF-IDF + SVD, OpenAI embedding settings, drop columns.

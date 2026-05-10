@@ -1,4 +1,3 @@
-"""LightGBM training helpers and feature-matrix assembly with optional embeddings."""
 from __future__ import annotations
 
 import lightgbm as lgb

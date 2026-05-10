@@ -1,9 +1,3 @@
-"""End-to-end feature engineering orchestrator.
-
-Mirrors `notebooks/02_feature_engineering.ipynb`:
-  raw → train/val split → date+kw+tfidf features → ColumnTransformer
-  → optional OpenAI embeddings → save processed parquet/npy.
-"""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -124,7 +118,7 @@ def build_features(
     embeddings_train = embeddings_val = embeddings_test = None
     if feat_cfg["embeddings"]["enabled"]:
         text_col = feat_cfg["embeddings"]["text_column"]
-        log.info("Generating OpenAI embeddings (model=%s) — this can be slow & costs $$$",
+        log.info("Generating OpenAI embeddings (model=%s)",
                  feat_cfg["embeddings"]["model"])
         embeddings_train = embed_texts(
             train_split[text_col].fillna("").astype(str).tolist(),

@@ -1,4 +1,3 @@
-"""OpenAI text embeddings for ClaimDescription (async, batched)."""
 from __future__ import annotations
 
 import asyncio
@@ -28,8 +27,8 @@ async def embed_texts_async(
 ) -> np.ndarray:
     """Embed *texts* via the OpenAI API with concurrent batches."""
     if client is None:
-        from openai import AsyncOpenAI  # local import keeps openai optional at import time
-        client = AsyncOpenAI()  # reads OPENAI_API_KEY
+        from openai import AsyncOpenAI
+        client = AsyncOpenAI()
 
     batches = [texts[i: i + batch_size] for i in range(0, len(texts), batch_size)]
     sem = asyncio.Semaphore(max_concurrent)

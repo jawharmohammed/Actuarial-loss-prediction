@@ -1,8 +1,5 @@
 """Pipeline: train Dummy / Ridge / LightGBM baselines and write a submission.
 
-Mirrors `notebooks/03_baseline.ipynb`. Loads processed features from
-`data/processed/` (run `build_features` first).
-
 Run:  python -m actuarial_loss_estimation.pipelines.train_baseline
 """
 from __future__ import annotations

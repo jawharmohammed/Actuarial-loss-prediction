@@ -1,4 +1,3 @@
-"""Binary keyword flags + severity score derived from ClaimDescription."""
 from __future__ import annotations
 
 import pandas as pd

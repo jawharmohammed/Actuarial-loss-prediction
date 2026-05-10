@@ -1,4 +1,3 @@
-"""Simple baseline regressors (Dummy, Ridge)."""
 from __future__ import annotations
 
 from sklearn.dummy import DummyRegressor
