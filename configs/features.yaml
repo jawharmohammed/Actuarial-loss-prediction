@@ -1,0 +1,28 @@
+# Feature-engineering configuration.
+clip:
+  hours_worked_per_week: 80
+  weekly_wages: 2000
+  initial_cost: 200000
+
+tfidf:
+  enabled: true
+  max_features: 150
+  ngram_range: [1, 2]
+  stop_words: english
+  n_components: 10        # TruncatedSVD output dim
+  random_state: 42
+
+embeddings:
+  enabled: true            # set false to skip OpenAI calls (uses cached .npy if present)
+  model: text-embedding-3-small
+  batch_size: 500
+  max_concurrent: 10
+  text_column: ClaimDescription
+
+drop_cols:
+  - DateTimeOfAccident
+  - DateReported
+  - ClaimDescription
+  - ClaimNumber
+  - UltimateIncurredClaimCost
+  - InitialIncurredCalimsCost

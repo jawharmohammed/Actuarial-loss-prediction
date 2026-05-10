@@ -1,0 +1,37 @@
+# LightGBM + Optuna configuration (matches notebooks/04_lightgbm_optuna.ipynb).
+seed: 42
+
+embeddings:
+  use: false               # tabular-only by default; set true to PCA+concat embeddings
+  pca_components: 50
+
+cv:
+  n_folds: 5
+  early_stopping_rounds: 50
+
+optuna:
+  n_trials: 30
+  max_estimators: 500
+  study_name: lgbm_actuarial
+  direction: minimize
+
+# Search space bounds for Optuna trial sampling.
+search_space:
+  learning_rate:    {low: 0.001, high: 0.3,  log: true}
+  num_leaves:       {low: 31,    high: 512}
+  max_depth:        {low: 3,     high: 12}
+  min_child_samples: {low: 10,   high: 200}
+  subsample:        {low: 0.4,   high: 1.0}
+  colsample_bytree: {low: 0.4,   high: 1.0}
+  reg_alpha:        {low: 1.0e-8, high: 10.0, log: true}
+  reg_lambda:       {low: 1.0e-8, high: 10.0, log: true}
+  min_split_gain:   {low: 0.0,   high: 0.5}
+  target_types: [log1p, raw]
+  raw_objectives:  [regression, tweedie, gamma]
+  tweedie_variance_power: {low: 1.0, high: 1.99}
+
+final_train:
+  n_estimators_multiplier: 1.25
+  n_estimators_buffer: 50
+
+submission_filename: submission_lgb_optuna.csv

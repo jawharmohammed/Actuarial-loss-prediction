@@ -1,0 +1,29 @@
+# Baseline-model configuration (matches notebooks/03_baseline.ipynb).
+ridge:
+  alpha: 10.0
+  imputer_strategy: median
+
+lightgbm:
+  boosting_type: gbdt
+  n_estimators: 1000
+  learning_rate: 0.05
+  num_leaves: 256
+  max_depth: -1
+  min_child_samples: 20
+  subsample: 0.8
+  subsample_freq: 1
+  colsample_bytree: 0.8
+  reg_alpha: 0.0
+  reg_lambda: 1.0
+  random_state: 42
+  n_jobs: -1
+  verbose: -1
+
+early_stopping_rounds: 50
+log_evaluation_period: 200
+
+embeddings:
+  use: true
+  pca_components: 50
+
+submission_filename: submission_baseline.csv

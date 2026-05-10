@@ -1,0 +1,17 @@
+# Dataset-level configuration.
+target: UltimateIncurredClaimCost
+initial_cost_col: InitialIncurredCalimsCost  # note: misspelt in source data
+id_col: ClaimNumber
+
+raw:
+  train_filename: train.csv
+  test_filename: test.csv
+  sample_submission_filename: sample_submission.csv
+
+split:
+  test_size: 0.2
+  random_state: 42
+
+target_transform:
+  log1p: true
+  cap: 1000000  # clip extreme claims (only applied to y_train)
